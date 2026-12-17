@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<visits>
+  <visit>
+    <id>1</id>
+    <stamp>2026-12-17 00:24:35</stamp>
+    <client_id>1</client_id>
+    <pass_id>1</pass_id>
+    <plan>Старт</plan>
+    <staff_id>1</staff_id>
+  </visit>
+</visits>

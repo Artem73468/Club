@@ -1,0 +1,15 @@
+digraph Club {
+graph [rankdir=LR,bgcolor="#f4f8fa",pad=.35,nodesep=.5,ranksep=.7]
+node [shape=record,style="filled,rounded",fillcolor="white",color="#137d78",fontname="DejaVu Sans",margin=".18,.12"]
+edge [color="#36526a",fontname="DejaVu Sans",fontsize=11]
+clients [label="{clients|PK id\lname\lphone (unique)\l}"]
+accounts [label="{accounts|PK id\llogin (unique)\lsalt, digest\lrole\lFK client_id (unique)\l}"]
+plans [label="{plans|PK id\ltitle\ldays\lquota\l}"]
+passes [label="{passes|PK id\lFK client_id\lFK plan_id\lstarts, ends\l}",fillcolor="#d0f4e9"]
+visits [label="{visits|PK id\lFK pass_id\lFK staff_id\lstamp\l}",fillcolor="#d0f4e9"]
+clients -> accounts [label="1 : 0..1"]
+clients -> passes [label="1 : N"]
+plans -> passes [label="1 : N"]
+accounts -> visits [label="1 : N"]
+passes -> visits [label="1 : N"]
+}

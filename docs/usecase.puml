@@ -1,0 +1,17 @@
+@startuml
+left to right direction
+actor Администратор as Admin
+actor Клиент as Member
+actor Руководитель as Boss
+rectangle Клуб {
+  Admin --> (Поиск и изменение данных)
+  Admin --> (Регистрация клиента)
+  Member --> (Регистрация клиента)
+  Admin --> (Оформление абонемента)
+  Admin --> (Отметка входа)
+  (Отметка входа) ..> (Проверка срока и лимита) : <<include>>
+  Member --> (Просмотр своей истории)
+  Admin --> (Статистика)
+  Boss --> (Статистика)
+}
+@enduml

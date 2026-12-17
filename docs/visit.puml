@@ -1,0 +1,19 @@
+@startuml
+actor Администратор as A
+boundary Меню as UI
+control Club as C
+database SQLite as DB
+A -> UI : Номер абонемента
+UI -> C : visit(pass, staff)
+C -> DB : INSERT INTO visits
+DB -> DB : admit проверяет роль и balance
+alt Вход разрешён
+ DB --> C : Запись сохранена
+ C --> UI : Успех
+ UI --> A : Вход зарегистрирован
+else Отказ
+ DB --> C : ABORT
+ C --> UI : Исключение
+ UI --> A : Причина отказа
+end
+@enduml
